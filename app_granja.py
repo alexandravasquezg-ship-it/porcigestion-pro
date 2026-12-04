@@ -770,12 +770,16 @@ if not st.session_state["autenticado"]:
 es_admin = st.session_state["rol_usuario"] == "admin"
 
 # ==============================================================================
+# ==============================================================================
 # CARGA DE DATOS
 # ==============================================================================
 with st.sidebar:
     st.markdown('<div style="font-size: 80px; line-height: 1.05;">🐽</div>', unsafe_allow_html=True)
     st.title("PorciGestión Pro v4.1")
-    st.success(f"👑 Administrador: **{usuario_actual()}**") if es_admin else st.info(f"👷 Operario: **{usuario_actual()}**")
+    if es_admin:
+        st.success(f"👑 Administrador: **{usuario_actual()}**")
+    else:
+        st.info(f"👷 Operario: **{usuario_actual()}**")
     if st.button("🚪 Cerrar sesión", use_container_width=True):
         for _k in ("autenticado", "rol_usuario", "usuario"):
             st.session_state[_k] = False if _k == "autenticado" else None
